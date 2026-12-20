@@ -1,0 +1,12 @@
+data/
+*.db
+*.db-wal
+*.db-shm
+data/backup/
+E2-PILOT-REPORT*.md
+.venv/
+__pycache__/
+*.pyc
+*.bak
+*.egg-info/
+.env

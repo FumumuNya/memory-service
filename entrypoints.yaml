@@ -1,0 +1,7 @@
+# Bypass / Ops Entrypoints Registry (00-CONTRACT.md §5 & F13)
+- id: ops-purge
+  trigger: 人工执行离线脚本 scripts/ops_purge.py --event-id <id>
+  auth: 需提供有效的离线审批令牌（PURGE_AUTH_TOKEN 校验）
+  audit: 写入 event_log(kind='audit') 记录操作人、目标 event_id 与结果
+  disable: PURGE_ENABLED=0
+  doc: README.md#旁路与运维入口

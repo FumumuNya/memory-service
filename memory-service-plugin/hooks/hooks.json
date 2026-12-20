@@ -1,0 +1,147 @@
+{
+  "description": "Memory Service M0 full lifecycle hooks (SessionStart/PreCompact via command bridge w/ auto-start & exit 2; rest via authenticated HTTP)",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/scripts/cc_hook_bridge.py\""
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/scripts/cc_hook_bridge.py\""
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:7717/ingest",
+            "headers": {
+              "Authorization": "Bearer $MEMSERVICE_TOKEN"
+            },
+            "allowedEnvVars": ["MEMSERVICE_TOKEN"]
+          }
+        ]
+      }
+    ],
+    "MessageDisplay": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:7717/ingest",
+            "headers": {
+              "Authorization": "Bearer $MEMSERVICE_TOKEN"
+            },
+            "allowedEnvVars": ["MEMSERVICE_TOKEN"]
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:7717/ingest",
+            "headers": {
+              "Authorization": "Bearer $MEMSERVICE_TOKEN"
+            },
+            "allowedEnvVars": ["MEMSERVICE_TOKEN"]
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:7717/ingest",
+            "headers": {
+              "Authorization": "Bearer $MEMSERVICE_TOKEN"
+            },
+            "allowedEnvVars": ["MEMSERVICE_TOKEN"]
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:7717/ingest",
+            "headers": {
+              "Authorization": "Bearer $MEMSERVICE_TOKEN"
+            },
+            "allowedEnvVars": ["MEMSERVICE_TOKEN"]
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:7717/ingest",
+            "headers": {
+              "Authorization": "Bearer $MEMSERVICE_TOKEN"
+            },
+            "allowedEnvVars": ["MEMSERVICE_TOKEN"]
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:7717/ingest",
+            "headers": {
+              "Authorization": "Bearer $MEMSERVICE_TOKEN"
+            },
+            "allowedEnvVars": ["MEMSERVICE_TOKEN"]
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:7717/ingest",
+            "headers": {
+              "Authorization": "Bearer $MEMSERVICE_TOKEN"
+            },
+            "allowedEnvVars": ["MEMSERVICE_TOKEN"]
+          }
+        ]
+      }
+    ]
+  }
+}

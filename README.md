@@ -1,0 +1,65 @@
+# 外置记忆服务（实验性）
+
+给 Claude Code 加一层外置记忆：在消息/工具边界把原始事件落库，压缩只影响「渲染什么」，不影响「存在什么」。
+
+> **实验性 beta**：只在 Windows + Claude Code 2.1.x 上验证过。**不要日用**——它会读写你的 hook 配置和本地 SQLite，装前先备份。
+
+明天要上课，硬盘装不太下了，先把项目传上去。
+
+这个仓库也是 AI 建立的，玩梗称作「**三 A 大作()**」（全 AI / All-AI 产出的代码、测试、文档与建仓）。
+
+**贡献者**：`gemini4neon`（代码）、`deepseek1017` 和 `deepseek1214`（理论指导）。
+
+## 怎么读
+
+- 想用 → [docs/QUICKSTART.md](docs/QUICKSTART.md)（三步本地单机安装）
+- 想懂设计 → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)（一页架构与模块图）
+- 想较真 → [docs/spec/](docs/spec/)（施工图分册，给编码模型与审阅者看）：
+  - [docs/spec/README.md](docs/spec/README.md) — 分册索引、阅读方式与自检脚本说明
+  - [docs/spec/00-CONTRACT.md](docs/spec/00-CONTRACT.md) — 判据、效力分层、F1–F14、旁路入口与接口签名
+  - [docs/spec/10-SCHEMA.md](docs/spec/10-SCHEMA.md) — 全部 DDL、字段语义、触发器与关系图
+  - [docs/spec/20-M0-INGEST.md](docs/spec/20-M0-INGEST.md) — M0 hook 采集、事件 schema、幂等与 E1 对账
+  - [docs/spec/30-M1-RETRIEVAL.md](docs/spec/30-M1-RETRIEVAL.md) — M1 四路召回、RRF、预算装填与 MCP 工具面
+  - [docs/spec/40-M2-CORELINE.md](docs/spec/40-M2-CORELINE.md) — M2 核心线维护、矛盾处理与叙事句生成
+  - [docs/spec/50-M3-PROACTIVE.md](docs/spec/50-M3-PROACTIVE.md) — M3 主动探测、安全投影与时间衰减
+  - [docs/spec/60-M4-GOVERNANCE.md](docs/spec/60-M4-GOVERNANCE.md) — M4 治理边界与 6 个刻意未实现的 stub
+  - [docs/spec/90-RATIONALE.md](docs/spec/90-RATIONALE.md) — 设计理由、被撤回的主张、实验与风险（编码时不必读）
+  - [docs/spec/CHANGELOG.md](docs/spec/CHANGELOG.md) / [docs/spec/CHANGES.md](docs/spec/CHANGES.md) / [docs/spec/QUESTIONS.md](docs/spec/QUESTIONS.md) — 修订史、变更日志与待决问题
+
+## 已验证 / 未验证
+
+| 项 | 状态 |
+|---|---|
+| 采集 / 检索 / 核心线 / 叙事 / 主动回忆 / E2 配额与备份 | 单元测试通过（14 组 66 项） |
+| E1 采集对账 | 对抗性会话 34/34 通过 |
+| 长期运行（>1 周） | **未验证** |
+| 主动回忆「像不像人」 | **无人类评分** |
+| Linux / macOS | **未验证** |
+| Claude Code 以外的 harness | **未验证**（只有 MCP 读，没有 hook 写） |
+
+## 关于写法
+
+代码、测试、文档与本仓库的搭建本身都由 AI 完成，人类负责定约束与验收。
+
+- 代码可读性一般：能读懂每一行，但一眼看不出全貌。入口是 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) 的模块图，不是源码。
+- 测试也是 AI 写的 → 除了全套 `14 组 66 项` 单测外，还配套了数据库层约束验证（`tests/test_constraints.py`）与 F1–F14 规则覆盖检查（`check_f_coverage.py`）。
+- 不打算重构：能跑、能验证优先。
+
+## 已知限制
+
+- 只有 Claude Code 有完整生命周期 hook；其他 harness 只能读。
+- 检索是暴力向量扫描，上万条后延迟线性上升。
+- 没有 schema 迁移机制：升级可能破坏旧库。
+
+## 旁路与运维入口
+
+所有旁路/运维入口均登记在 `entrypoints.yaml` 中（遵循 `00-CONTRACT.md §5` 与 `F13`）：
+
+- **`ops-purge`**：`scripts/ops_purge.py --db <db> --event-id <id> --operator <name>`
+  - **凭据**：通过 `PURGE_AUTH_TOKEN` 与调用方传入的 `PURGE_PROVIDED_TOKEN`（环境变量，不走命令行参数）校验。
+  - **留痕**：每次触发（含被禁用、鉴权失败、成功、异常）均自动写入 `event_log(kind='audit')`，记录 `trigger / scope / result`。
+  - **可关**：设置 `PURGE_ENABLED=0` 即可立即禁用，无需重建服务。
+
+## 支持
+
+**Issues 已关闭。** 作者是高中生，时间有限，不提供支持；也请不要开 PR 期待合并。

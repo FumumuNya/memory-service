@@ -1,0 +1,11 @@
+{
+  "name": "memory-service",
+  "version": "0.5.0",
+  "license": "MIT",
+  "description": "Local anthropomorphic external memory service for Claude Code (single-machine daemon + SQLite WAL + BGE-zh + thin MCP proxy).",
+  "author": {
+    "name": "local-self"
+  },
+  "hooks": "./hooks/hooks.json",
+  "mcpServers": "./.mcp.json"
+}

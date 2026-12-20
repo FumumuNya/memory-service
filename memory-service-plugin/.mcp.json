@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "memory-service": {
+      "command": "python",
+      "args": ["-m", "memservice.mcp_serve"]
+    }
+  }
+}

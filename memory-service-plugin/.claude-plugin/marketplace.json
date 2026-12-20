@@ -1,0 +1,16 @@
+{
+  "name": "memory-service-local",
+  "owner": {
+    "name": "local-self"
+  },
+  "metadata": {
+    "description": "Local self-use marketplace for memory-service plugin"
+  },
+  "plugins": [
+    {
+      "name": "memory-service",
+      "source": "./",
+      "description": "Local anthropomorphic external memory service (hooks + thin MCP proxy + single-machine SQLite/BGE daemon)"
+    }
+  ]
+}

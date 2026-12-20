@@ -35,7 +35,7 @@
 | 长期运行（>1 周） | **未验证** |
 | 主动回忆「像不像人」 | **无人类评分** |
 | Linux / macOS | **未验证** |
-| Claude Code 以外的 harness | **未验证**（只有 MCP 读，没有 hook 写） |
+| Claude Code 以外的 harness | **未验证**（可直接挂 stdio MCP 调查询与 `memory_note`，但无自动 hook 采集） |
 
 ## 关于写法
 
@@ -47,7 +47,7 @@
 
 ## 已知限制
 
-- 只有 Claude Code 有完整生命周期 hook；其他 harness 只能读。
+- **自动采集目前只接了 Claude Code**：`memory-service-plugin/` 依赖 CC 的完整生命周期 hook（含 `PreCompact`）做无感旁路落库；底层服务本身与 harness 无关，其他支持 stdio MCP 的客户端（Cursor、Antigravity 等）可直接配置 `python -m memservice.mcp_serve` 调用检索、探针与显式 `memory_note`，只是缺少自动 hook 采集。
 - 检索是暴力向量扫描，上万条后延迟线性上升。
 - 没有 schema 迁移机制：升级可能破坏旧库。
 

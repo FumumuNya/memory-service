@@ -35,5 +35,5 @@ claude plugin install memory-service@memory-service-local
 ## 已知限制
 
 - **仅 Claude Code 具备完整生命周期 hook 采集**（`UserPromptSubmit` / `MessageDisplay` / `PreToolUse` / `PostToolUse` / `PostToolUseFailure` / `SubagentStart` / `SubagentStop` / `Stop` / `SessionStart` / `PreCompact`）。
-- **其他 MCP harness（如 Cursor、Antigravity 等）仅可只读调用 MCP 工具与显式 `memory_note`**，无法自动捕获对话与工具边界事件。
+- **其他支持 stdio MCP 的 harness（如 Cursor、Antigravity 等）**也可直接配置 `python -m memservice.mcp_serve` 调用检索、探针与显式 `memory_note`，只是缺少自动 hook 采集（无法自动捕获对话与工具边界事件）。
 - E2 实盘期间默认开启只读冲突影子模式（`MEMSERVICE_CONFLICT_SHADOW_ONLY=1`）：冲突只记录到 `conflict_shadow`，不改写现有 `claim` 或写 `valid_to`。

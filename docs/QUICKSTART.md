@@ -89,7 +89,17 @@ E2 阶段默认启用只读冲突影子模式（`MEMSERVICE_CONFLICT_SHADOW_ONLY
 ## 已知限制
 
 1. **平台覆盖有限**：仅在 Windows + Claude Code 2.1.x 实测通过；Linux 与 macOS 未验证。
-2. **其他 harness 仅支持只读 + 手动记录**：只有 Claude Code 具备完整生命周期 hook（`SessionStart` / `PreCompact` 走 command bridge，`UserPromptSubmit` / `MessageDisplay` / 工具与子代理边界走 HTTP hook）；其他 MCP 客户端只能调用 MCP 查询工具和显式 `memory_note`，无法自动落库。
+2. **自动采集目前只接了 Claude Code**：只有 CC 具备完整生命周期 hook（`SessionStart` / `PreCompact` 走 command bridge，`UserPromptSubmit` / `MessageDisplay` / 工具与子代理边界走 HTTP hook）。底层服务与 harness 无关，其他支持 stdio MCP 的客户端（Cursor、Antigravity 等）直接配置下方 MCP 条目即可调用查询、探针与显式 `memory_note`（仅无自动 hook 落库）：
+   ```json
+   {
+     "mcpServers": {
+       "memory-service": {
+         "command": "python",
+         "args": ["-m", "memservice.mcp_serve"]
+       }
+     }
+   }
+   ```
 3. **暴力向量扫描**：检索层当前对向量表做线性扫描，事件规模超过上万条后延迟会线性上升。
 4. **无 Schema 迁移机制**：目前没有自动 migration；升级数据结构可能不兼容旧库，请先运行 `scripts/backup_db.py` 备份。
 5. **长期运行与主观体验未验证**：超过 1 周的持续运行稳定性、以及主动回忆是否「自然像人」尚未经过人工评测。

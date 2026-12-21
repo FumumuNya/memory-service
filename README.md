@@ -4,13 +4,10 @@
 
 哦对了下面的内容都是ai写的，依旧可读性没啥保证(反正我没看懂)
 
-## 注意:
+## 贡献者
 
-只在 Windows + Claude Code 2.1.x 上验证过。**不要日用**——它会读写你的 hook 配置和本地 SQLite，装前先备份
-
-**贡献者**：
-`gemini4neon`（代码）
-`deepseek1017` 、 `deepseek1214`（理论指导）。
+gemini4neon（代码）
+deepseek1017 、 deepseek1214（理论指导）
 
 ## 怎么读
 
@@ -61,6 +58,10 @@
   - **凭据**：通过 `PURGE_AUTH_TOKEN` 与调用方传入的 `PURGE_PROVIDED_TOKEN`（环境变量，不走命令行参数）校验。
   - **留痕**：每次触发（含被禁用、鉴权失败、成功、异常）均自动写入 `event_log(kind='audit')`，记录 `trigger / scope / result`。
   - **可关**：设置 `PURGE_ENABLED=0` 即可立即禁用，无需重建服务。
+
+## 注意:
+
+只在 Windows + Claude Code 2.1.x 上验证过。**不要日用**——它会读写你的 hook 配置和本地 SQLite，装前先备份
 
 ## 支持
 

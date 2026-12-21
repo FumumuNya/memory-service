@@ -92,11 +92,25 @@ Claude Code Hooks                                   Claude Code / MCP Client
 | `memservice/probe.py` | 轮次起始低成本主动探测（`memory_probe` / `memory_probe_response`）、冷却与时间衰减、F6/F8/F14 防护 | 零 LLM 探测，记录 `probe_mention` 防重复打扰 |
 | `memservice/safety.py` | 确定性词表 + 正则安全投影与写入期标记 | 零 LLM、零 NER，隔离敏感内容进入主动注入 |
 
-### M4：治理存根（Governance Stubs — 刻意未实现）
+### M4：记忆版本管理（Memory Versioning — 刻意未实现）
 
 | 模块 | 职责 | 关键机制 |
 |---|---|---|
 | `memservice/governance.py` | 按 [60-M4-GOVERNANCE.md](spec/60-M4-GOVERNANCE.md) §1/§6，仅保留 6 个接口存根（`snapshot`、`seal`、`shadow_eval`、`rollback`、`revive`、`migrations`），调用一律 `raise NotImplementedError` | E2 闭环前禁止提前实现治理机制；kill switches K1–K4 由 `scripts/report_e2_metrics.py` 只读监控 |
+
+**为什么不做**：它值不值得做，取决于真实数据里「情境分叉」的占比。
+- 只读影子跑 2–4 周，冲突样本累计 ≥ 30 后再看
+- **≥ 10%** → 值得实现（说明默认并存的矛盾真实存在）
+- **< 10%** → K2 触发，**永不实现**（这套版本机制在为不存在的需求造）
+
+我的测试时间太短（pilot 464 事件里仅 2 个冲突、0 个替换），测不出真实占比。
+
+**如果你用了一两周**：导一下自己的库，看看这个比例，再决定要不要补 M4。
+
+**没有 M4 会怎样**
+
+不影响正常使用：冲突默认「并存」，`fact` 替换只标 `invalidated_by`、不删行。
+M4 只是在此之上多了**版本、快照与回滚**——没有它，记忆会一直累积、不会被封存。
 
 ### E2：异步批处理抽取、配额降级与备份
 

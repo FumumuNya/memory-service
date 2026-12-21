@@ -26,7 +26,7 @@ deepseek1017 、 deepseek1214（理论指导）
   - [docs/spec/30-M1-RETRIEVAL.md](docs/spec/30-M1-RETRIEVAL.md) — M1 四路召回、RRF、预算装填与 MCP 工具面
   - [docs/spec/40-M2-CORELINE.md](docs/spec/40-M2-CORELINE.md) — M2 核心线维护、矛盾处理与叙事句生成
   - [docs/spec/50-M3-PROACTIVE.md](docs/spec/50-M3-PROACTIVE.md) — M3 主动探测、安全投影与时间衰减
-  - [docs/spec/60-M4-GOVERNANCE.md](docs/spec/60-M4-GOVERNANCE.md) — M4 治理边界与 6 个刻意未实现的 stub
+  - [docs/spec/60-M4-Memory_Versioning.md](docs/spec/60-M4-Memory_Versioning.md) — M4 治理边界与 6 个刻意未实现的 stub
   - [docs/spec/90-RATIONALE.md](docs/spec/90-RATIONALE.md) — 设计理由、被撤回的主张、实验与风险（编码时不必读）
   - [docs/spec/CHANGELOG.md](docs/spec/CHANGELOG.md) / [docs/spec/CHANGES.md](docs/spec/CHANGES.md) / [docs/spec/QUESTIONS.md](docs/spec/QUESTIONS.md) — 修订史、变更日志与待决问题
 
